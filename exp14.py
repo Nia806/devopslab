@@ -43,62 +43,82 @@ def add_and_commit(files, message):
 def show_log():
     run_git_command("git log --oneline --graph --all --decorate")
 
-def push_branch(branch_name):
-    run_git_command(f"git push -u origin {branch_name}")
+def create_file(filename, content):
+    with open(filename, 'w') as f:
+        f.write(content)
+    print(f"File '{filename}' created\n")
+
+def modify_file(filename, content):
+    with open(filename, 'a') as f:
+        f.write(content)
+    print(f"File '{filename}' modified\n")
 
 os.chdir("automation_test")
 
-print("="*60)
-print("GIT BRANCHING AND MERGING DEMO")
-print("="*60 + "\n")
+print("="*70)
+print("GIT BRANCHING AND MERGING - B1 AND B2 BRANCHES")
+print("="*70 + "\n")
 
 list_branches()
 
-create_and_switch_branch("feature-login")
+print("="*70)
+print("CREATING AND WORKING ON BRANCH B1")
+print("="*70 + "\n")
 
-with open("login.py", "w") as f:
-    f.write("def login(username, password):\n    return True\n")
-add_and_commit("login.py", "Add login feature")
+create_and_switch_branch("b1")
 
-push_branch("feature-login")
+create_file("feature1.py", "def feature1():\n    print('Feature 1 implementation')\n    return True\n")
+add_and_commit("feature1.py", "Add feature1.py in b1")
 
-switch_branch("main")
+modify_file("README.md", "\n## Branch B1 Changes\n- Added feature1.py\n")
+add_and_commit("README.md", "Update README in b1")
 
-create_and_switch_branch("feature-dashboard")
-
-with open("dashboard.py", "w") as f:
-    f.write("def show_dashboard():\n    print('Dashboard')\n")
-add_and_commit("dashboard.py", "Add dashboard feature")
-
-push_branch("feature-dashboard")
+print("="*70)
+print("CREATING AND WORKING ON BRANCH B2")
+print("="*70 + "\n")
 
 switch_branch("main")
 
-print("="*60)
-print("MERGING BRANCHES INTO MAIN")
-print("="*60 + "\n")
+create_and_switch_branch("b2")
 
-merge_branch("feature-login")
-merge_branch("feature-dashboard")
+create_file("feature2.py", "def feature2():\n    print('Feature 2 implementation')\n    return True\n")
+add_and_commit("feature2.py", "Add feature2.py in b2")
 
-push_branch("main")
+modify_file("config.py", "\nFEATURE_2_ENABLED = True\n")
+add_and_commit("config.py", "Update config.py in b2")
 
-print("="*60)
-print("DELETING MERGED BRANCHES")
-print("="*60 + "\n")
-
-delete_branch("feature-login")
-delete_branch("feature-dashboard")
-
-run_git_command("git push origin --delete feature-login")
-run_git_command("git push origin --delete feature-dashboard")
-
-print("="*60)
-print("FINAL BRANCH LIST")
-print("="*60 + "\n")
+print("="*70)
+print("CURRENT BRANCHES")
+print("="*70 + "\n")
 list_branches()
 
-print("="*60)
-print("COMMIT HISTORY WITH BRANCHES")
-print("="*60 + "\n")
+print("="*70)
+print("MERGING B1 INTO MAIN")
+print("="*70 + "\n")
+
+switch_branch("main")
+merge_branch("b1")
+
+print("="*70)
+print("MERGING B2 INTO MAIN")
+print("="*70 + "\n")
+
+merge_branch("b2")
+
+print("="*70)
+print("FINAL COMMIT HISTORY")
+print("="*70 + "\n")
 show_log()
+
+print("\n" + "="*70)
+print("BRANCHES AFTER MERGING")
+print("="*70 + "\n")
+list_branches()
+
+print("="*70)
+print("BRANCHING AND MERGING COMPLETE")
+print("="*70)
+print("- Created branch b1 with feature1.py")
+print("- Created branch b2 with feature2.py")
+print("- Merged both branches into main")
+print("="*70 + "\n")
