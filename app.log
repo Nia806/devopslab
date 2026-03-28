@@ -1,0 +1,4 @@
+INFO: Application started
+ERROR: Database connection failed
+INFO: Retrying...
+FAILED: Operation timeout

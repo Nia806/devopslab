@@ -1,0 +1,6 @@
+{
+    "env": "development",
+    "debug": true,
+    "port": 5000,
+    "database": "sqlite:///app.db"
+}
